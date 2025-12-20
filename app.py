@@ -1,7 +1,14 @@
 import streamlit as st
 import joblib
+import streamlit as st
+import joblib
+import os
+
 st.title("Titanic Survival Prediction")
-model = joblib.load("titanic_model.pkl")
+
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "titanic_model.pkl")
+model = joblib.load(MODEL_PATH)
+
 pclass = st.number_input("Passenger Class (1, 2, 3)", min_value=1, max_value=3, value=3)
 sex = st.selectbox("Sex", options=["male", "female"])
 age = st.number_input("Age", min_value=0, max_value=100, value=30)
